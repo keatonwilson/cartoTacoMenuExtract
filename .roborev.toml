@@ -1,0 +1,19 @@
+# roborev reviews every commit. Unset keys use the global defaults.
+agent = 'claude-code'
+
+review_guidelines = """
+A Streamlit admin tool that extracts menu data with Claude Vision and writes to CartoTaco's
+production Supabase with the service role key. The repo is public.
+- Flag secrets, keys or personal data in code, config, docs or logs.
+- Extracted data reaches production only through staging, admin review and promotion. Salsa Field
+  Notes and spec tables write to prod directly by design; flag any other new direct write path.
+- Flag writes that could overwrite or delete existing or hand-curated data: re-promotion,
+  clearing spec links, est_id assignment, partial failure across the six tables.
+- Model output, web results and uploaded photos are untrusted: validate before writing.
+- Mirrored with cartoTaco, flag one-sided changes: spec name matching (spec_tables.py),
+  description_hash() (similarity.py), salsa CHECK-constraint constants (salsa_field.py).
+- Web scouting stores original descriptions, never copied text.
+- Simplicity is a goal. Don't ask for abstractions or config the code doesn't need yet; don't flag
+  `ponytail:` or `shortcut:` comments unless their ceiling is already hit.
+- Prioritise data loss, correctness and security over style.
+"""
